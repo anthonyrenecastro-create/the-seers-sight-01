@@ -1544,7 +1544,7 @@ body::before {
   }
 }
 
-/* Seer gates: eye buttons (Books) + mirror portals (Nexus) */
+/* Seer gates: eye buttons (Books) */
 .eye-gate {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1612,151 +1612,191 @@ body::before {
   text-align: center;
 }
 
-.portal-grid {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.portal-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 38px 24px 30px;
-  border: 1px solid var(--border);
-  background: radial-gradient(circle at 50% 40%, rgba(198, 192, 214, 0.07), rgba(255, 255, 255, 0.02) 58%);
-  transition: transform 0.35s ease, border-color 0.35s ease;
-}
-
-.portal-card:hover,
-.portal-card:focus-visible {
-  transform: translateY(-3px);
-  border-color: rgba(196, 181, 253, 0.5);
-}
-
-.portal-mirror {
-  position: relative;
-  width: 168px;
-  height: 168px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 1px solid rgba(196, 181, 253, 0.4);
-  background: radial-gradient(circle at 50% 50%, #171221 0%, #070510 70%);
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7), 0 0 42px rgba(158, 150, 175, 0.16);
-}
-
-.portal-mirror::before {
-  content: "";
-  position: absolute;
-  inset: -30%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(203, 196, 222, 0.55) 40deg, transparent 90deg, rgba(120, 110, 138, 0.4) 170deg, transparent 220deg, rgba(233, 230, 244, 0.5) 300deg, transparent 345deg);
-  animation: portal-swirl 16s linear infinite;
-}
-
-.portal-mirror::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 33% 25%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05) 36%, transparent 58%), radial-gradient(circle at 50% 55%, transparent 52%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-.portal-mirror-rev::before {
-  animation-direction: reverse;
-}
-
-.portal-card:hover .portal-mirror::before {
-  animation-duration: 5s;
-}
-
-.portal-name {
-  font-family: 'Cinzel', serif;
-  font-size: 1.05rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--primary);
-  text-align: center;
-}
-
-.portal-hint {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-@keyframes portal-swirl {
-  to {
-    transform: rotate(360deg);
-  }
-}
 
 @media (max-width: 760px) {
-  .eye-gate,
-  .portal-grid {
+  .eye-gate {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portal-mirror::before {
-    animation: none;
-  }
-
   .eye-button,
-  .portal-card,
   .eye-pupil {
     transition: none;
   }
 }
 
-/* Nexus button: landing-pad chase letters */
-.nexus-button.chase {
-  background: #0d0a13;
-  color: #e9e6f2;
-  border-color: rgba(196, 181, 253, 0.35);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6), 0 0 24px rgba(158, 150, 175, 0.14);
+
+/* Nexus: rotating dodecagonal eye */
+.nexus-label {
+  text-align: center;
 }
 
-.nexus-button.chase svg {
-  stroke: #e9e6f2;
+.nexus-eye-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  margin-top: 18px;
+  padding: 48px 24px 44px;
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 38%, rgba(139, 92, 246, 0.14), rgba(255, 255, 255, 0.02) 62%);
+  text-decoration: none;
+  transition: border-color 0.35s ease, background 0.35s ease;
 }
 
-.chase-word {
-  white-space: nowrap;
+.nexus-eye-link:hover,
+.nexus-eye-link:focus-visible {
+  border-color: rgba(196, 181, 253, 0.55);
+  background: radial-gradient(circle at 50% 38%, rgba(139, 92, 246, 0.22), rgba(255, 255, 255, 0.03) 62%);
 }
 
-.nexus-button .chase-letter {
-  display: inline-block;
-  opacity: 0.32;
-  animation: chase-flash 2.2s linear infinite;
-  animation-delay: calc(var(--i) * 80ms);
+.nexus-eye-svg {
+  width: min(460px, 82vw);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 34px rgba(139, 92, 246, 0.28));
 }
 
-@keyframes chase-flash {
+.dodeca-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dodeca-outer {
+  animation: dodeca-spin 60s linear infinite;
+}
+
+.dodeca-inner {
+  animation: dodeca-spin-rev 45s linear infinite;
+}
+
+.nexus-eye-link:hover .dodeca-outer,
+.nexus-eye-link:focus-visible .dodeca-outer {
+  animation-duration: 18s;
+}
+
+.nexus-eye-link:hover .dodeca-inner,
+.nexus-eye-link:focus-visible .dodeca-inner {
+  animation-duration: 14s;
+}
+
+.dodeca-shape {
+  fill: rgba(139, 92, 246, 0.05);
+  stroke: rgba(196, 181, 253, 0.75);
+  stroke-width: 1.6;
+}
+
+.dodeca-shape-inner {
+  fill: none;
+  stroke: rgba(167, 139, 250, 0.45);
+  stroke-dasharray: 5 7;
+}
+
+.dodeca-node {
+  fill: #ddd6fe;
+}
+
+.nexus-eye-outline {
+  fill: rgba(10, 8, 14, 0.72);
+  stroke: url(#nexusLid);
+  stroke-width: 2;
+}
+
+.nexus-eye-iris {
+  fill: url(#nexusIris);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nexus-iris-pulse 5s ease-in-out infinite;
+}
+
+.nexus-eye-pupil {
+  fill: #060410;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+.nexus-eye-link:hover .nexus-eye-pupil,
+.nexus-eye-link:focus-visible .nexus-eye-pupil {
+  transform: scale(1.22);
+}
+
+.nexus-eye-glint {
+  fill: rgba(255, 255, 255, 0.9);
+}
+
+.nexus-eye-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--primary);
+}
+
+.nexus-eye-sub {
+  max-width: 620px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.nexus-eye-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary);
+  border-bottom: 1px solid var(--primary);
+  padding-bottom: 4px;
+}
+
+.nexus-eye-cta svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+@keyframes dodeca-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dodeca-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes nexus-iris-pulse {
   0%,
   100% {
-    opacity: 0.32;
-    text-shadow: none;
+    transform: scale(1);
   }
 
-  8% {
-    opacity: 1;
-    text-shadow: 0 0 12px rgba(196, 181, 253, 0.95), 0 0 3px rgba(255, 255, 255, 0.9);
-  }
-
-  18% {
-    opacity: 0.32;
-    text-shadow: none;
+  50% {
+    transform: scale(1.05);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nexus-button .chase-letter {
+  .dodeca-outer,
+  .dodeca-inner,
+  .nexus-eye-iris {
     animation: none;
-    opacity: 1;
+  }
+
+  .nexus-eye-link,
+  .nexus-eye-pupil {
+    transition: none;
   }
 }
 
